@@ -1,0 +1,66 @@
+<style>
+  .alert {
+    border-radius: 1rem;
+    font-weight: 500;
+    font-size: 1.05rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    padding: 1.25rem 2.5rem 1.25rem 1.5rem;
+    position: relative;
+    transition: all 0.4s ease-in-out;
+    display: flex;
+    align-items: center;
+  }
+
+  .alert-success {
+    background: linear-gradient(135deg, #38ef7d, #11998e);
+    color: #ffffff;
+    border-left: 6px solid #0b8457;
+  }
+
+  .alert-danger {
+    background: linear-gradient(135deg, #f85032, #e73827);
+    color: #ffffff;
+    border-left: 6px solid #c82333;
+  }
+
+  .alert .btn-close {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    filter: brightness(0.9);
+    background-color: transparent;
+    border: none;
+    opacity: 1;
+  }
+
+  .alert .btn-close:hover {
+    filter: brightness(1.3);
+    cursor: pointer;
+  }
+</style>
+
+
+<% if(success && success.length) { %>
+<div class="alert alert-success alert-dismissible fade show col-6 offset-3" role="alert">
+  <%= success %>
+  <button
+    type="button"
+    class="btn-close"
+    data-bs-dismiss="alert"
+    aria-label="Close"
+  ></button>
+</div>
+<% } %>
+
+<% if(error && error.length) { %>
+<div class="alert alert-danger alert-dismissible fade show col-6 offset-3" role="alert">
+  <%= error %>
+  <button
+    type="button"
+    class="btn-close"
+    data-bs-dismiss="alert"
+    aria-label="Close"
+  ></button>
+</div>
+<% } %>

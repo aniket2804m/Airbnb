@@ -1,0 +1,111 @@
+<% layout("/layouts/boilerplate") %>
+
+<!-- Stylish Login Form Section -->
+<style>
+  .login-container {
+    background: linear-gradient(to right, #8e2de2, #4a00e0);
+    padding: 3rem 2rem;
+    border-radius: 1.5rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    animation: fadeInUp 0.8s ease;
+    color: white;
+  }
+
+  h1 {
+    text-align: center;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 2rem;
+    animation: slideInTop 1s ease;
+  }
+
+  .form-label {
+    color: #e0e0e0;
+    font-weight: 600;
+  }
+
+  .form-control {
+    border-radius: 0.5rem;
+    padding: 0.75rem;
+    transition: 0.3s ease;
+  }
+
+  .form-control:focus {
+    box-shadow: 0 0 0 0.25rem rgba(142, 45, 226, 0.3);
+    border-color: #8e2de2;
+  }
+
+  .btn-success {
+    background: linear-gradient(135deg, #00c9a7, #92fe9d);
+    border: none;
+    padding: 0.75rem 2rem;
+    font-weight: 600;
+    font-size: 1.1rem;
+    border-radius: 2rem;
+    transition: all 0.3s ease;
+    color: #033d29;
+  }
+
+  .btn-success:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 16px rgba(0, 201, 167, 0.4);
+  }
+
+  /* Animations */
+  @keyframes fadeInUp {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideInTop {
+    0% {
+      opacity: 0;
+      transform: translateY(-30px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+
+<div class="row mt-5">
+  <h1 class="col-6 offset-3">Login</h1>
+  <div class="col-8 offset-2 login-container">
+    <form action="/login" method="POST" class="needs-validation" novalidate>
+      <div class="mb-4">
+        <label for="username" class="form-label">Username</label>
+        <input
+          name="username"
+          id="username"
+          type="text"
+          class="form-control"
+          placeholder="Enter your username"
+          required
+        />
+      </div>
+
+      <div class="mb-4">
+        <label for="password" class="form-label">Password</label>
+        <input
+          name="password"
+          id="password"
+          type="password"
+          class="form-control"
+          placeholder="Enter your password"
+          required
+        />
+      </div>
+
+      <div class="text-center">
+        <button class="btn btn-success">Login</button>
+      </div>
+    </form>
+  </div>
+</div>

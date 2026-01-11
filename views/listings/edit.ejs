@@ -1,0 +1,153 @@
+<% layout("/layouts/boilerplate") %>
+
+<style>
+  body {
+    background: url('https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1950&q=80') no-repeat center center fixed;
+    background-size: cover;
+  }
+
+  .card {
+    background-color: rgba(255, 255, 255, 0.95); /* Slight transparency */
+  }
+
+  .form-control:focus {
+    border-color: #dc3545;
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+  }
+
+  .btn-danger {
+    background-color: #dc3545;
+    border-color: #dc3545;
+  }
+
+  .btn-danger:hover {
+    background-color: #c82333;
+    border-color: #bd2130;
+  }
+
+  .img-fluid {
+    max-height: 300px;
+    object-fit: cover;
+  }
+</style>
+
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+
+      <div class="card shadow-lg rounded-4">
+        <div class="card-header bg-danger text-white text-center py-3 rounded-top-4">
+          <h3 class="mb-0"><i class="bi bi-pencil-square me-2"></i>Edit</h3>
+        </div>
+
+        <div class="card-body p-4">
+          <form
+            method="POST"
+            action="/listings/<%= listing._id %>?_method=PUT"
+            novalidate
+            class="needs-validation"
+            enctype="multipart/form-data"
+          >
+
+            <!-- Title -->
+            <div class="mb-3">
+              <label for="title" class="form-label">Title</label>
+              <input
+                name="listing[title]"
+                value="<%= listing.title %>"
+                type="text"
+                class="form-control"
+                placeholder="Enter a book title"
+                required
+              />
+              <div class="valid-feedback">Title looks good!</div>
+            </div>
+
+            <!-- Book Author -->
+             <div class="mb-3">
+              <label for="country" class="form-label">Country</label>
+              <input
+                name="listing[country]"
+                value="<%= listing.country %>"
+                type="text"
+                class="form-control"
+                placeholder="Enter book author"
+                required
+              />
+              <div class="invalid-feedback">country should be valid</div>
+            </div>
+
+            <!-- Description -->
+            <div class="mb-3">
+              <label for="description" class="form-label">Description</label>
+              <textarea
+                name="listing[description]"
+                class="form-control"
+                placeholder="Write a short description"
+                rows="4"
+                required
+              ><%= listing.description %></textarea>
+              <div class="invalid-feedback">Please enter a short description</div>
+            </div>
+
+            <!-- Current Image -->
+            <div class="mb-3">
+              <label class="form-label">Current Image</label>
+              <div class="border p-2 rounded">
+                <img src="<%= originalImageUrl %>" alt="Listing Image" class="img-fluid rounded" />
+              </div>
+            </div>
+
+            <!-- Upload New Image -->
+            <div class="mb-3">
+              <label for="image" class="form-label">Upload Image</label>
+              <input
+                name="listing[image]"
+                type="file"
+                class="form-control"
+                accept="image/*"
+              />
+            </div>
+
+            <!-- Quantity -->
+             <div class="mb-3">
+              <label for="price" class="form-label">Price</label>
+              <input
+                name="listing[price]"
+                value="<%= listing.price %>"
+                type="number"
+                class="form-control"
+                placeholder="Enter book quantity"
+                min="0"
+                required
+              />
+              <div class="invalid-feedback">Price should be valid</div>
+            </div>
+
+            <!-- Location -->
+            <div class="mb-3">
+              <label for="location" class="form-label">Location</label>
+              <input
+                name="listing[location]"
+                value="<%= listing.location %>"
+                type="text"
+                class="form-control"
+                placeholder="e.g. rack 3, shelf 1,2,3,4,5"
+                required
+              />
+              <div class="invalid-feedback">Location should be valid</div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="text-end">
+              <button class="btn btn-danger px-4 py-2 rounded-pill shadow-sm">
+                <i class="bi bi-save me-2"></i>Update
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

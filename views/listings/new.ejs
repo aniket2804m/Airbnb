@@ -1,0 +1,109 @@
+<% layout("/layouts/boilerplate") %>
+
+<style>
+  body {
+    background: url("https://images.unsplash.com/photo-1512820790803-83ca734da794") no-repeat center center fixed;
+    background-size: cover;
+  }
+
+  .form-wrapper {
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 6px 30px rgba(0, 0, 0, 0.2);
+    margin-top: 3rem;
+  }
+
+  h3 {
+    font-weight: bold;
+    color: #d63031;
+    border-bottom: 2px solid #d63031;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+
+  .form-label {
+    color: #2d3436;
+    font-weight: 500;
+  }
+
+  .form-control {
+    border-radius: 10px;
+    border: 1px solid #b2bec3;
+  }
+
+  .form-control:focus {
+    border-color: #d63031;
+    box-shadow: 0 0 0 0.2rem rgba(214, 48, 49, 0.25);
+  }
+
+  .btn-submit {
+    background-color: #d63031;
+    color: white;
+    font-weight: bold;
+    border-radius: 25px;
+    width: 150px;
+  }
+
+  .btn-submit:hover {
+    background-color: #c0392b;
+  }
+
+  .valid-feedback,
+  .invalid-feedback {
+    font-size: 0.9rem;
+  }
+</style>
+
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-8 form-wrapper">
+      <h3>Create a New Book</h3>
+      <form method="POST" action="/listings" novalidate class="needs-validation" enctype="multipart/form-data">
+        
+        <div class="mb-3">
+          <label for="title" class="form-label">Title</label>
+          <input name="listing[title]" type="text" class="form-control" placeholder="Enter book title" required />
+          <div class="valid-feedback">Title looks good!</div>
+        </div>
+
+        <div class="mb-3">
+            <label for="country" class="form-label">Author</label>
+            <input name="listing[country]" type="text" class="form-control" placeholder="Enter author name" required />
+            <div class="invalid-feedback">country name is required</div>
+          </div>
+        
+
+        <div class="mb-3">
+          <label for="description" class="form-label">Description</label>
+          <textarea name="listing[description]" class="form-control" placeholder="Enter book description" required></textarea>
+          <div class="invalid-feedback">Please enter a short description</div>
+        </div>
+
+        <div class="mb-3">
+          <label for="image" class="form-label">Upload Image</label>
+          <input name="listing[image]" type="file" class="form-control" required />
+          <div class="invalid-feedback">Image is required</div>
+        </div>
+
+        
+          <div class="mb-3">
+            <label for="price" class="form-label">Price</label>
+            <input name="listing[price]" class="form-control" placeholder="Enter book quantity" required />
+            <div class="invalid-feedback">Please enter a valid price</div>
+          </div>
+
+        <div class="mb-3">
+          <label for="location" class="form-label">Location</label>
+          <input name="listing[location]" type="text" class="form-control" placeholder="Enter book location" required />
+          <div class="invalid-feedback">Location is required</div>
+        </div>
+
+        <div class="text-center mt-4">
+          <button type="submit" class="btn btn-submit">Add </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
